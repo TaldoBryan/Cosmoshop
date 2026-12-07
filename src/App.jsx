@@ -1,5 +1,6 @@
 import Header from './components/Header'
 import Banner from './components/Banner'
+import Produtos from './components/Produtos'
 import './App.css'
 
 function App() {
@@ -7,6 +8,7 @@ function App() {
     <>
       <Header />
       <Banner />
+      <Produtos />
     </>
   )
 }
