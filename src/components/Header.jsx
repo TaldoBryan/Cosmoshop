@@ -1,5 +1,6 @@
 import '../styles/Header.css';
 import NavBar from './NavBar';
+import { Link } from 'react-router-dom';
 
 function Header() {
     return (
@@ -8,9 +9,9 @@ function Header() {
 
                 <NavBar />
 
-                <div className="logo">
+                <Link to="/" className="logo">
                     <h1>CosmoShop</h1>
-                </div>
+                </Link>
 
                 <div className="header-actions">
                     <button className="cart-button">

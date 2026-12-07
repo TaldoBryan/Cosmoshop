@@ -20,6 +20,7 @@
 
 .product-card-info {
     padding: 16px;
+    color: #101629;
 }
 
 .product-card-category {
@@ -42,4 +43,9 @@
     margin-top: 12px;
     font-size: 20px;
     color: #172554;
+}
+
+.product-card-link {
+    text-decoration: none;
+    color: inherit;
 }

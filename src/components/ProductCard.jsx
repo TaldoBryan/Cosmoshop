@@ -1,7 +1,12 @@
 import "../styles/ProductCard.css";
+import { Link } from 'react-router-dom';
 
 export default function ProductCard({ produto }) {
     return (
+        <Link
+        to={`/produtos/${produto.id}`}
+        className="product-card-link">
+
         <article className="product-card">
 
             <img
@@ -27,5 +32,6 @@ export default function ProductCard({ produto }) {
             </div>
 
         </article>
+        </Link>
     );
 }
