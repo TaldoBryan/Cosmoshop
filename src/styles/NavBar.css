@@ -1,9 +1,6 @@
 
 .menu-button {
-    position: fixed;
-    top: 20px;
-    left: 20px;
-    z-index: 1001;
+    position: static;
 
     background: #172438;
     color: white;
@@ -13,6 +10,7 @@
     padding: 8px 12px;
     font-size: 20px;
     cursor: pointer;
+    flex-shrink: 0;
 }
 
 .sidebar {

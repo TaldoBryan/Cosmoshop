@@ -1,21 +1,30 @@
-
 .header {
-  width: 100%;
-  background-color: #101629;
-  padding: 20px 0;
-  color: white;
+    width: 100%;
+    background-color: #101629;
+    padding: 20px 0;
+    color: white;
 }
-
 .header-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 30px;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+    width: 100%;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    box-sizing: border-box;
+    position: relative
 }
 
+.logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+}
+.header-actions {
+    margin-left: auto;
+    flex-shrink: 0;
+}
 .logo h1 {
   font-size: 28px;
   color: #a78bfa;
@@ -49,4 +58,11 @@
 
 .cart-button:hover {
   background-color: #6d28d9;
+}
+.logo {
+    margin-right: auto;
+}
+
+.header-actions {
+    margin-left: auto;
 }
