@@ -1,19 +1,57 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import api from "../services/api";
 import "../styles/Login.css";
 
 export default function Login() {
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
     const [mostrarSenha, setMostrarSenha] = useState(false);
+    const [mensagem, setMensagem] = useState("");
+    const [carregando, setCarregando] = useState(false);
 
-    function handleSubmit(e) {
-        e.preventDefault();
+    const navigate = useNavigate()
 
-        console.log("E-mail:", email);
-        console.log("Senha:", senha);
+   async function handleSubmit(e) {
+            e.preventDefault();
 
-        alert("Formulário enviado! Integração com a API pendente.");
+            try {
+                setCarregando(true);
+                setMensagem("");
+
+                const response = await api.get("/cliente");
+
+                const clienteEncontrado = response.data.find((cliente) => {
+                    return (
+                        cliente.email.toLowerCase() === email.trim().toLowerCase() &&
+                        cliente.senha === senha
+                    );
+                });
+
+            if (!clienteEncontrado) {
+                setMensagem("E-mail ou senha incorretos!");
+                return;
+            }
+
+            // Não armazenamos a senha na sessão
+            const { senha: senhaCliente, ...dadosCliente } = clienteEncontrado;
+
+            sessionStorage.setItem(
+                "clienteLogado",
+                JSON.stringify(dadosCliente)
+            );
+
+            setMensagem("Login realizado com sucesso!");
+
+            navigate("/conta");
+
+        } catch (erro) {
+            console.error("Erro ao realizar login:", erro);
+            setMensagem("Erro ao conectar com o servidor.");
+
+        } finally {
+            setCarregando(false);
+        }
     }
 
     return (
@@ -68,9 +106,17 @@ export default function Login() {
                             Esqueceu sua senha?
                         </Link>
                     </div>
+                    
+                    {mensagem && (
+                        <p className="login-mensagem">{mensagem}</p>
+                    )}
 
-                    <button type="submit" className="login-button">
-                        Entrar
+                    <button
+                        type="submit"
+                        className="login-button"
+                        disabled={carregando}
+                    >
+                        {carregando ? "Entrando..." : "Entrar"}
                     </button>
 
                     <div className="login-cadastro">

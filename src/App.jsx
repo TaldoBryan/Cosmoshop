@@ -9,7 +9,7 @@ import MinhaContaPage from './pages/MinhaContaPage';
 import ProdutoDetalhesPage from "./pages/ProdutoDetalhesPage"
 import CadastroClientePage from "./pages/CadastroClientePage";
 import LoginPage from "./pages/LoginPage";
-import AdminLoginPage from "./pages/AdminLoginPage";
+import LoginAdminPage from "./pages/LoginAdminPage";
 
 import './App.css';
 
@@ -25,7 +25,7 @@ function App() {
                 <Route path='/produtos/:id' element={<ProdutoDetalhesPage />} />
                 <Route path="/cadastro" element={<CadastroClientePage />} />
                 <Route path="/login" element={<LoginPage />} />
-                <Route path="/admin/login" element={<AdminLoginPage />} />
+                <Route path="/admin/login" element={<LoginAdminPage />} />
             </Routes>
             <Footer />
         </BrowserRouter>

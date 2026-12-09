@@ -1,4 +1,5 @@
 import { useState } from "react";
+import api from "../services/api";
 import "../styles/CadastroCliente.css";
 
 export default function CadastroCliente() {
@@ -19,6 +20,7 @@ export default function CadastroCliente() {
   });
 
   const [mensagem, setMensagem] = useState("");
+  const [carregando, setCarregando] = useState(false);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -29,18 +31,45 @@ export default function CadastroCliente() {
     });
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
 
     if (formulario.senha !== formulario.confirmarSenha) {
-      setMensagem("As senhas não coincidem!");
-      return;
+        setMensagem("As senhas não coincidem!");
+        return;
     }
 
-    setMensagem("Cadastro validado! Integração com a API pendente.");
+    try {
+        setCarregando(true);
+        setMensagem("");
 
-    console.log("Dados do cliente:", formulario);
-  }
+        const dadosCliente = {
+            nome: formulario.nome,
+            cpf: formulario.cpf,
+            email: formulario.email,
+            telefone: formulario.telefone,
+            nascimento: formulario.nascimento,
+            senha: formulario.senha,
+            cep: formulario.cep,
+            rua: formulario.rua,
+            numero: formulario.numero,
+            bairro: formulario.bairro,
+            cidade: formulario.cidade,
+            uf: formulario.uf
+        };
+
+        await api.post("/cliente", dadosCliente);
+
+        setMensagem("Cadastro realizado com sucesso!");
+
+    } catch (erro) {
+        console.error(erro);
+        setMensagem("Não foi possível realizar o cadastro.");
+
+    } finally {
+        setCarregando(false);
+    }
+}
 
   return (
     <main className="cadastro-page">
@@ -228,9 +257,13 @@ export default function CadastroCliente() {
             <p className="cadastro-mensagem">{mensagem}</p>
           )}
 
-          <button type="submit" className="cadastro-button">
-            Criar minha conta
-          </button>
+        <button
+            type="submit"
+            className="cadastro-button"
+            disabled={carregando}
+        >
+                {carregando ? "Cadastrando..." : "Criar minha conta"}
+        </button>
 
           <p className="cadastro-login">
             Já possui uma conta? <a href="/login">Faça login</a>
