@@ -7,6 +7,7 @@ import OfertasPage from './pages/OfertasPage';
 import MinhaContaPage from './pages/MinhaContaPage';
 import ProdutoDetalhesPage from "./pages/ProdutoDetalhesPage"
 import CadastroClientePage from "./pages/CadastroClientePage";
+import LoginPage from "./pages/LoginPage";
 
 import './App.css';
 
@@ -21,6 +22,7 @@ function App() {
                 <Route path="/conta" element={<MinhaContaPage />} />
                 <Route path='/produtos/:id' element={<ProdutoDetalhesPage />} />
                 <Route path="/cadastro" element={<CadastroClientePage />} />
+                <Route path="/login" element={<LoginPage />} />
             </Routes>
         </BrowserRouter>
     );

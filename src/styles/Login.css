@@ -1,0 +1,149 @@
+.login-page {
+    min-height: 100vh;
+    padding: 50px 20px;
+    background-color: #0b1120;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    box-sizing: border-box;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+    background-color: #141e33;
+    border: 1px solid #263653;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.login-icon {
+    font-size: 38px;
+    color: #66b5ff;
+}
+
+.login-header h1 {
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+.login-header p {
+    color: #aab8ce;
+    font-size: 14px;
+}
+
+.login-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.login-campo label {
+    font-size: 14px;
+    color: #d5dfef;
+}
+
+.login-campo input {
+    width: 100%;
+    padding: 14px;
+    box-sizing: border-box;
+    background-color: #0c1527;
+    border: 1px solid #344662;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.login-campo input:focus {
+    border-color: #399cff;
+}
+
+.login-campo input::placeholder {
+    color: #71819a;
+}
+
+.login-senha {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.login-senha input {
+    padding-right: 85px;
+}
+
+.mostrar-senha {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    color: #66b5ff;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.login-opcoes {
+    display: flex;
+    justify-content: flex-end;
+    margin: 5px 0 25px;
+}
+
+.login-opcoes a,
+.login-cadastro a {
+    color: #66b5ff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.login-opcoes a:hover,
+.login-cadastro a:hover {
+    text-decoration: underline;
+}
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+    background-color: #2588e8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.login-button:hover {
+    background-color: #1472cc;
+}
+
+.login-cadastro {
+    text-align: center;
+    margin-top: 28px;
+}
+
+.login-cadastro p {
+    color: #aab8ce;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+@media (max-width: 500px) {
+    .login-container {
+        padding: 28px 20px;
+    }
+
+    .login-header h1 {
+        font-size: 22px;
+    }
+}
