@@ -1,91 +1,100 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import "../styles/AdminLogin.css";
+import { useNavigate } from "react-router-dom";
+import apiAdmin from "../services/apiAdmin";
+import "../styles/LoginAdmin.css";
 
-export default function AdminLoginPage() {
+export default function LoginAdminPage() {
+    const navigate = useNavigate();
+
     const [email, setEmail] = useState("");
     const [senha, setSenha] = useState("");
-    const [mostrarSenha, setMostrarSenha] = useState(false);
+    const [erro, setErro] = useState("");
+    const [loading, setLoading] = useState(false);
 
-    function handleSubmit(e) {
+    async function fazerLogin(e) {
         e.preventDefault();
 
-        // A autenticação administrativa será integrada posteriormente.
-        alert("Formulário enviado! Autenticação pendente.");
+        setErro("");
+        setLoading(true);
+
+        try {
+            // Busca os administradores na API do Thales
+            const response = await apiAdmin.get("/LoginAdmin");
+
+            const administrador = response.data.find((admin) =>
+                admin.email === email && admin.senha === senha
+            );
+
+            if (!administrador) {
+                setErro("E-mail ou senha incorretos.");
+                return;
+            }
+
+            // Não armazenamos a senha no navegador
+            const adminLogado = {
+                id: administrador.id,
+                nome: administrador.nome,
+                email: administrador.email
+            };
+
+            sessionStorage.setItem(
+                "adminLogado",
+                JSON.stringify(adminLogado)
+            );
+
+            navigate("/admin");
+
+        } catch (error) {
+            console.error("Erro ao realizar login:", error);
+            setErro("Não foi possível conectar à API.");
+        } finally {
+            setLoading(false);
+        }
     }
 
     return (
-        <main className="admin-login-page">
-            <section className="admin-login-container">
+        <main className="login-admin-container">
+            <div className="login-admin-card">
 
-                <div className="admin-login-header">
-                    <span className="admin-icon">✦</span>
+                <h1>CosmoShop <span>Admin</span></h1>
 
-                    <span className="admin-tag">
-                        ÁREA RESTRITA
-                    </span>
+                <p>Entre para acessar o painel administrativo.</p>
 
-                    <h1>Painel Administrativo</h1>
+                <form onSubmit={fazerLogin}>
 
-                    <p>
-                        Acesse sua conta para gerenciar a CosmoShop.
-                    </p>
-                </div>
-
-                <form onSubmit={handleSubmit}>
-
-                    <div className="admin-campo">
-                        <label htmlFor="admin-email">
-                            E-mail administrativo
-                        </label>
-
+                    <div className="login-admin-campo">
+                        <label>E-mail</label>
                         <input
-                            id="admin-email"
                             type="email"
-                            placeholder="admin@cosmoshop.com"
+                            placeholder="Digite seu e-mail"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             required
                         />
                     </div>
 
-                    <div className="admin-campo">
-                        <label htmlFor="admin-senha">
-                            Senha
-                        </label>
-
-                        <div className="admin-senha">
-                            <input
-                                id="admin-senha"
-                                type={mostrarSenha ? "text" : "password"}
-                                placeholder="Digite sua senha"
-                                value={senha}
-                                onChange={(e) => setSenha(e.target.value)}
-                                required
-                            />
-
-                            <button
-                                type="button"
-                                onClick={() => setMostrarSenha(!mostrarSenha)}
-                            >
-                                {mostrarSenha ? "Ocultar" : "Mostrar"}
-                            </button>
-                        </div>
+                    <div className="login-admin-campo">
+                        <label>Senha</label>
+                        <input
+                            type="password"
+                            placeholder="Digite sua senha"
+                            value={senha}
+                            onChange={(e) => setSenha(e.target.value)}
+                            required
+                        />
                     </div>
 
-                    <button type="submit" className="admin-login-button">
-                        Acessar painel
+                    {erro && (
+                        <p className="login-admin-erro">{erro}</p>
+                    )}
+
+                    <button type="submit" disabled={loading}>
+                        {loading ? "Entrando..." : "Entrar"}
                     </button>
 
                 </form>
 
-                <div className="admin-voltar">
-                    <Link to="/">
-                        ← Voltar para a CosmoShop
-                    </Link>
-                </div>
-
-            </section>
+            </div>
         </main>
     );
 }
