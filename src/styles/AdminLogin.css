@@ -1,0 +1,150 @@
+.admin-login-page {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background-color: #0b1120;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    color: white;
+}
+
+.admin-login-container {
+    width: 100%;
+    max-width: 460px;
+    padding: 40px;
+    background-color: #141e33;
+    border: 1px solid #263653;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.35);
+    box-sizing: border-box;
+}
+
+.admin-login-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.admin-icon {
+    display: block;
+    font-size: 38px;
+    color: #66b5ff;
+    margin-bottom: 12px;
+}
+
+.admin-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #1c3452;
+    color: #66b5ff;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.admin-login-header h1 {
+    font-size: 25px;
+    margin: 18px 0 10px;
+}
+
+.admin-login-header p {
+    color: #aab8ce;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.admin-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.admin-campo label {
+    color: #d5dfef;
+    font-size: 14px;
+}
+
+.admin-campo input {
+    width: 100%;
+    padding: 14px;
+    box-sizing: border-box;
+    background-color: #0c1527;
+    border: 1px solid #344662;
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.admin-campo input:focus {
+    border-color: #399cff;
+}
+
+.admin-campo input::placeholder {
+    color: #71819a;
+}
+
+.admin-senha {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.admin-senha input {
+    padding-right: 85px;
+}
+
+.admin-senha button {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    color: #66b5ff;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.admin-login-button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    background-color: #2588e8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.admin-login-button:hover {
+    background-color: #1472cc;
+}
+
+.admin-voltar {
+    text-align: center;
+    margin-top: 28px;
+}
+
+.admin-voltar a {
+    color: #66b5ff;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.admin-voltar a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+    .admin-login-container {
+        padding: 28px 20px;
+    }
+
+    .admin-login-header h1 {
+        font-size: 22px;
+    }
+}
