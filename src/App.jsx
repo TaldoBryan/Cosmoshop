@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import Header from './components/Header';
+import Footer from './components/Footer';
 import Home from './pages/Home';
 import ProdutosPage from './pages/ProdutosPage';
 import OfertasPage from './pages/OfertasPage';
@@ -24,6 +25,7 @@ function App() {
                 <Route path="/cadastro" element={<CadastroClientePage />} />
                 <Route path="/login" element={<LoginPage />} />
             </Routes>
+            <Footer />
         </BrowserRouter>
     );
 }
