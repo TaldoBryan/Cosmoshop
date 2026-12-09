@@ -1,0 +1,84 @@
+.login-admin-container {
+    min-height: 75vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #0b1220;
+    padding: 30px 15px;
+}
+
+.login-admin-card {
+    width: 100%;
+    max-width: 420px;
+    background-color: #14213a;
+    border: 1px solid #263753;
+    border-radius: 14px;
+    padding: 35px;
+    color: white;
+}
+
+.login-admin-card h1 {
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login-admin-card h1 span {
+    color: #60a5fa;
+    font-size: 18px;
+}
+
+.login-admin-card > p {
+    color: #9caec5;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-admin-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.login-admin-campo label {
+    color: #dbeafe;
+}
+
+.login-admin-campo input {
+    padding: 13px;
+    border: 1px solid #344766;
+    border-radius: 8px;
+    background-color: #0b1220;
+    color: white;
+    outline: none;
+}
+
+.login-admin-campo input:focus {
+    border-color: #60a5fa;
+}
+
+.login-admin-card form button {
+    width: 100%;
+    padding: 13px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.login-admin-card form button:hover {
+    background-color: #1d4ed8;
+}
+
+.login-admin-card form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.login-admin-erro {
+    color: #f87171;
+    font-size: 14px;
+    margin-bottom: 15px;
+}

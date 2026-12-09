@@ -11,9 +11,10 @@ import ProdutoDetalhesPage from "./pages/ProdutoDetalhesPage"
 import CadastroClientePage from "./pages/CadastroClientePage";
 import LoginPage from "./pages/LoginPage";
 import LoginAdminPage from "./pages/LoginAdminPage";
+import AdminPage from "./pages/AdminPage";
 
 import './App.css';
-
+    
 function App() {
     return (
         <BrowserRouter>
@@ -27,6 +28,7 @@ function App() {
                 <Route path="/cadastro" element={<CadastroClientePage />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/admin/login" element={<LoginAdminPage />} />
+                <Route path="/admin" element={<AdminPage />} />
             </Routes>
             <Footer />
         </BrowserRouter>
