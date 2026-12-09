@@ -13,8 +13,8 @@ function Header() {
                     <h1>CosmoShop</h1>
                 </Link>
                 <div className="header-actions">
-                    <Link to="/cadastro" className="btn-cadastro">
-                        Criar conta
+                    <Link to="/login" className="btn-login">
+                        Login
                     </Link>
                     <button className="cart-button">
                         🛒

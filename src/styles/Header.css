@@ -55,7 +55,7 @@
     z-index: 1;
 }
 
-.btn-cadastro {
+.btn-login {
     background-color: #263b5b;
     color: #dceaff;
     padding: 10px 16px;
@@ -68,7 +68,7 @@
     transition: 0.2s;
 }
 
-.btn-cadastro:hover {
+.btn-login:hover {
     background-color: #344f75;
     border-color: #66b5ff;
 }
