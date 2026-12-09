@@ -1,60 +1,57 @@
 .footer {
     width: 100%;
     background-color: #101629;
-    color: #dceaff;
-    padding: 50px 40px 20px;
+    color: white;
+    padding: 45px 40px 20px;
     box-sizing: border-box;
-    margin-top: 60px;
+    border-top: 1px solid #263653;
 }
 
 .footer-container {
     max-width: 1400px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
-    gap: 35px;
-}
-
-.footer-brand {
-    max-width: 280px;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 35px;
 }
 
 .footer-logo {
-    display: inline-block;
-    color: #a78bfa;
-    font-size: 26px;
+    color: #dceaff;
+    font-size: 25px;
     font-weight: bold;
     text-decoration: none;
-    margin-bottom: 15px;
 }
 
 .footer-logo span {
-    color: #60a5fa;
+    color: #66b5ff;
 }
 
 .footer-brand p {
-    color: #aab8d0;
+    max-width: 300px;
+    color: #aab8ce;
     font-size: 14px;
     line-height: 1.7;
+    margin-top: 15px;
+}
+
+.footer-container h3 {
+    color: #66b5ff;
+    font-size: 16px;
+    margin-bottom: 18px;
 }
 
 .footer-links,
 .footer-social {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 12px;
-}
-
-.footer-links h3,
-.footer-social h3 {
-    color: #ffffff;
-    font-size: 16px;
-    margin: 0 0 8px;
 }
 
 .footer-links a,
 .social-links a {
-    color: #aab8d0;
+    color: #aab8ce;
     font-size: 14px;
     text-decoration: none;
     transition: color 0.2s;
@@ -62,7 +59,7 @@
 
 .footer-links a:hover,
 .social-links a:hover {
-    color: #60a5fa;
+    color: #66b5ff;
 }
 
 .social-links {
@@ -73,51 +70,43 @@
 
 .footer-bottom {
     max-width: 1400px;
-    margin: 40px auto 0;
+    margin: 0 auto;
     padding-top: 20px;
-    border-top: 1px solid #26344f;
+    border-top: 1px solid #263653;
     display: flex;
     justify-content: space-between;
     gap: 15px;
-    flex-wrap: wrap;
 }
 
 .footer-bottom p {
-    color: #8191ad;
+    color: #8292aa;
     font-size: 12px;
     margin: 0;
 }
 
-/* Responsividade */
-@media (max-width: 1000px) {
+@media (max-width: 800px) {
     .footer-container {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
     }
 }
 
-@media (max-width: 650px) {
+@media (max-width: 500px) {
     .footer {
-        padding: 40px 20px 20px;
+        padding: 35px 20px 20px;
     }
 
     .footer-container {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: 1fr 1fr;
         gap: 30px 20px;
     }
 
     .footer-brand {
-        grid-column: 1 / -1;
-        max-width: 100%;
+        grid-column: span 2;
     }
 
     .footer-bottom {
         flex-direction: column;
         text-align: center;
-    }
-}
-
-@media (max-width: 400px) {
-    .footer-container {
-        grid-template-columns: 1fr;
     }
 }
