@@ -19,6 +19,9 @@ export default function CarrinhoProvider({ children }) {
         localStorage.setItem(CHAVE, JSON.stringify(itens));
     }, [itens]);
 
+    function limparCarrinho() {
+    setItens([]);
+}
     function adicionar(produto) {
         setItens((atuais) => {
             const existe = atuais.some((item) => item.id === produto.id);
@@ -54,7 +57,7 @@ export default function CarrinhoProvider({ children }) {
 
     return (
         <CarrinhoContext.Provider
-            value={{ itens, adicionar, alterarQuantidade, remover, totalItens, total }}
+            value={{ itens, adicionar, alterarQuantidade, remover, totalItens, total, limparCarrinho }}
         >
             {children}
         </CarrinhoContext.Provider>
