@@ -18,7 +18,7 @@ export default function ProdutoDetalhes() {
             try {
                 const response = await api.get(`/produto/${id}`);
                 setProduto(response.data);
-            } catch (error) {
+            } catch  {
                 setErro('Não foi possível encontrar esse produto.');
             } finally {
                 setLoading(false);
