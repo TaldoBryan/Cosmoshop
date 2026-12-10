@@ -1,15 +1,32 @@
+
 import '../styles/Header.css';
 import NavBar from './NavBar';
 import { Link } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import useCarrinho from '../hooks/useCarrinho';
 
 function Header() {
     const { totalItens } = useCarrinho();
-    const [clienteLogado] = useState(() =>{
-        return sessionStorage.getItem("clienteLogado");
-    
-});
+
+    const [clienteLogado, setClienteLogado] = useState(() => {
+        const dados = sessionStorage.getItem("clienteLogado");
+        return dados ? JSON.parse(dados) : null;
+    });
+
+    useEffect(() => {
+        function atualizarLogin() {
+            const dados = sessionStorage.getItem("clienteLogado");
+
+            setClienteLogado(dados ? JSON.parse(dados) : null);
+        }
+
+        window.addEventListener('loginAtualizado', atualizarLogin);
+
+        return () => {
+            window.removeEventListener('loginAtualizado', atualizarLogin);
+        };
+    }, []);
+
     return (
         <header className="header">
             <div className="header-container">
@@ -19,19 +36,21 @@ function Header() {
                 <Link to="/" className="logo">
                     <h1>CosmoShop</h1>
                 </Link>
+
                 <div className="header-actions">
                     {clienteLogado ? (
                         <Link to="/conta" className="btn-login">
-                            Minha Conta
+                            Olá, {clienteLogado.nome}
                         </Link>
                     ) : (
                         <Link to="/login" className="btn-login">
                             Entrar
                         </Link>
                     )}
+
                     <Link to="/carrinho" className="cart-button" aria-label="Abrir carrinho">
-                    🛒 {totalItens > 0 && <span>{totalItens}</span>}
-                </Link>
+                        🛒 {totalItens > 0 && <span>{totalItens}</span>}
+                    </Link>
                 </div>
 
             </div>

@@ -40,6 +40,7 @@ export default function Login() {
                 "clienteLogado",
                 JSON.stringify(dadosCliente)
             );
+            window.dispatchEvent(new Event('loginAtualizado'));
 
             setMensagem("Login realizado com sucesso!");
 
