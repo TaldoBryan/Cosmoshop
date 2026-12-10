@@ -118,6 +118,10 @@ export default function MinhaContaPage() {
                         Voltar à loja
                     </Link>
 
+                    <Link to="/meus-pedidos" className="conta-button">
+                         Meus pedidos
+                    </Link>
+
                     <button
                         onClick={handleLogout}
                         className="conta-button conta-sair"
