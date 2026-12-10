@@ -53,25 +53,11 @@ function Footer() {
                     </div>
                 </div>
 
-                <div className="footer-links">
-                    <h3>Institucional</h3>
-
-                    <Link to="/admin/login">
-                        Área administrativa
-                    </Link>
-                </div>
-
             </div>
 
             <div className="footer-bottom">
-                <p>
-                    © {new Date().getFullYear()} CosmoShop.
-                    Todos os direitos reservados.
-                </p>
-
-                <p>
-                    Feito com ✦ para os apaixonados pelo universo.
-                </p>
+                <p>© {new Date().getFullYear()} CosmoShop. Todos os direitos reservados.</p>
+                <p>Feito com ✦ para os apaixonados pelo universo.</p>
             </div>
 
         </footer>

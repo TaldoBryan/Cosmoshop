@@ -2,6 +2,7 @@ import { useParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import api from '../services/api';
 import '../styles/ProdutoDetalhes.css';
+import useCarrinho from '../hooks/useCarrinho';
 
 export default function ProdutoDetalhes() {
     const { id } = useParams();
@@ -9,6 +10,8 @@ export default function ProdutoDetalhes() {
     const [produto, setProduto] = useState(null);
     const [loading, setLoading] = useState(true);
     const [erro, setErro] = useState(null);
+    const { adicionar } = useCarrinho();
+
 
     useEffect(() => {
         async function buscarProduto() {
@@ -54,8 +57,8 @@ export default function ProdutoDetalhes() {
                     })}
                 </strong>
 
-                <button>
-                    Adicionar ao carrinho
+                <button onClick={() => adicionar(produto)}>
+                Adicionar ao carrinho
                 </button>
             </div>
         </main>

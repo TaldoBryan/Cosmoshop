@@ -1,8 +1,8 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import Header from './components/Header';
-import Home from './pages/Home';
 import Footer from './components/Footer';
+import Home from './pages/Home';
 import ProdutosPage from './pages/ProdutosPage';
 import OfertasPage from './pages/OfertasPage';
 import MinhaContaPage from './pages/MinhaContaPage';
@@ -11,11 +11,14 @@ import CadastroClientePage from "./pages/CadastroClientePage";
 import LoginPage from "./pages/LoginPage";
 import LoginAdminPage from "./pages/LoginAdminPage";
 import AdminPage from "./pages/AdminPage";
+import CarrinhoPage from "./pages/CarrinhoPage";
+import CarrinhoProvider from "./components/CarrinhoProvider";
 
 import './App.css';
     
 function App() {
     return (
+         <CarrinhoProvider>
         <BrowserRouter>
             <Header />
             <Routes>
@@ -28,9 +31,11 @@ function App() {
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/admin/login" element={<LoginAdminPage />} />
                 <Route path="/admin" element={<AdminPage />} />
+                <Route path="/carrinho" element={<CarrinhoPage />} />
             </Routes>
             <Footer />
         </BrowserRouter>
+        </CarrinhoProvider>
     );
 }
 
