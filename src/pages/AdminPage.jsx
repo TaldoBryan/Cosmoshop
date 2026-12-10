@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import "../styles/Admin.css";
+import AdminProdutos from "../components/AdminProdutos";
+import AdminClientes from "../components/AdminClientes";
 
 export default function AdminPage() {
     const navigate = useNavigate();
@@ -31,26 +33,11 @@ export default function AdminPage() {
     function renderizarConteudo() {
         switch (secaoAtiva) {
             case "Produtos":
-                return (
-                    <div className="admin-card">
-                        <h2>Gerenciar Produtos</h2>
-                        <p>
-                            Aqui você poderá cadastrar, editar e excluir
-                            produtos da loja.
-                        </p>
-                    </div>
-                );
+                return  <AdminProdutos />;
+                ;
 
             case "Clientes":
-                return (
-                    <div className="admin-card">
-                        <h2>Gerenciar Clientes</h2>
-                        <p>
-                            Aqui você poderá consultar os clientes
-                            cadastrados.
-                        </p>
-                    </div>
-                );
+                return <AdminClientes />;
 
             case "Pedidos":
                 return (

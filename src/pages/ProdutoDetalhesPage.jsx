@@ -2,7 +2,6 @@ import { useParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import api from '../services/api';
 import '../styles/ProdutoDetalhes.css';
-import { Link } from 'react-router-dom';
 
 export default function ProdutoDetalhes() {
     const { id } = useParams();
@@ -16,7 +15,7 @@ export default function ProdutoDetalhes() {
             try {
                 const response = await api.get(`/produto/${id}`);
                 setProduto(response.data);
-            } catch (error) {
+            } catch  {
                 setErro('Não foi possível encontrar esse produto.');
             } finally {
                 setLoading(false);
