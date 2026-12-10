@@ -13,6 +13,7 @@ import LoginAdminPage from "./pages/LoginAdminPage";
 import AdminPage from "./pages/AdminPage";
 import CarrinhoPage from "./pages/CarrinhoPage";
 import CarrinhoProvider from "./components/CarrinhoProvider";
+import MeusPedidosPage from "./pages/MeusPedidosPage";
 
 import './App.css';
     
@@ -32,6 +33,7 @@ function App() {
                 <Route path="/admin/login" element={<LoginAdminPage />} />
                 <Route path="/admin" element={<AdminPage />} />
                 <Route path="/carrinho" element={<CarrinhoPage />} />
+                <Route path="/meus-pedidos" element={<MeusPedidosPage />} />
             </Routes>
             <Footer />
         </BrowserRouter>

@@ -1,0 +1,156 @@
+.meus-pedidos {
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+    color: #fff;
+    min-height: 60vh;
+}
+
+.pedidos-header {
+    margin-bottom: 30px;
+}
+
+.pedidos-header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.pedidos-header p {
+    color: #aab2c5;
+}
+
+.pedido-card {
+    background: #101629;
+    border: 1px solid #27324a;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.pedido-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #303b52;
+    padding-bottom: 18px;
+}
+
+.pedido-topo h2 {
+    margin-bottom: 6px;
+}
+
+.pedido-topo span {
+    color: #aab2c5;
+    font-size: 14px;
+}
+
+.pedido-status {
+    background: #27324a;
+    color: #c4b5fd !important;
+    padding: 8px 14px;
+    border-radius: 20px;
+}
+
+.pedido-produtos {
+    padding: 20px 0;
+}
+
+.pedido-produtos h3 {
+    margin-bottom: 15px;
+}
+
+.pedido-produto {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #27324a;
+}
+
+.pedido-produto p {
+    color: #aab2c5;
+    margin-top: 5px;
+}
+
+.pedido-total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 18px;
+    font-size: 18px;
+}
+
+.pedido-vazio {
+    background: #101629;
+    padding: 35px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.pedido-vazio p {
+    color: #aab2c5;
+    margin: 12px 0;
+}
+
+.pedidos-acoes {
+    display: flex;
+    gap: 20px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.pedidos-acoes a,
+.pedido-vazio a {
+    color: #a78bfa;
+    text-decoration: none;
+}
+
+.pedidos-acoes a:hover,
+.pedido-vazio a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .pedido-card {
+        padding: 16px;
+    }
+
+    .pedido-topo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .pedido-produto {
+        flex-direction: column;
+    }
+}
+/* Textos principais da página */
+.meus-pedidos {
+    color: #f1f5f9;
+}
+
+.meus-pedidos h1,
+.meus-pedidos h2,
+.meus-pedidos h3,
+.meus-pedidos strong {
+    color: #f1f5f9;
+}
+
+/* Textos secundários */
+.meus-pedidos p,
+.meus-pedidos span {
+    color: #cbd5e1;
+}
+
+/* Status */
+.meus-pedidos .pedido-status {
+    color: #c4b5fd !important;
+}
+
+/* Links */
+.meus-pedidos a {
+    color: #a78bfa;
+}
+.meus-pedidos .pedidos-header h1 {
+    color: #101629;
+}
