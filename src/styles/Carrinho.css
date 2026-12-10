@@ -1,0 +1,8 @@
+.carrinho { max-width: 800px; margin: 0 auto; padding: 2rem 1rem; min-height: 60vh; }
+.carrinho-item { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid #8884; }
+.carrinho-item img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; }
+.carrinho-item > div:nth-child(2) { flex: 1; min-width: 150px; }
+.carrinho-item h2 { font-size: 1rem; margin: 0; }
+.carrinho button { padding: .4rem .8rem; cursor: pointer; }
+.carrinho-quantidade { display: flex; align-items: center; gap: .6rem; }
+.carrinho-total { text-align: right; font-size: 1.4rem; font-weight: bold; }
