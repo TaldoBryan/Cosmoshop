@@ -3,6 +3,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 import "../styles/Admin.css";
 import AdminProdutos from "../components/AdminProdutos";
 import AdminClientes from "../components/AdminClientes";
+import AdminPedidos from "../components/AdminPedidos";
 
 export default function AdminPage() {
     const navigate = useNavigate();
@@ -40,15 +41,7 @@ export default function AdminPage() {
                 return <AdminClientes />;
 
             case "Pedidos":
-                return (
-                    <div className="admin-card">
-                        <h2>Gerenciar Pedidos</h2>
-                        <p>
-                            Aqui você poderá acompanhar os pedidos
-                            realizados na loja.
-                        </p>
-                    </div>
-                );
+                return <AdminPedidos />;;
 
             default:
                 return (
